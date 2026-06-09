@@ -1,0 +1,63 @@
+#include <iostream>
+#include <cstring>
+#include <string>
+using namespace std;
+
+
+int countWords(const char *str)
+{
+    int count = 0;
+    bool inWord = false;
+
+    while (*str)
+    {
+        if (*str != ' ' && !inWord)
+        {
+            count++;
+            inWord = true;
+        }
+        else if (*str == ' ')
+        {
+            inWord = false;
+        }
+
+        str++;
+    }
+
+    return count;
+}
+
+// Overloaded function for string class object
+int countWords(const string &str)
+{
+    int count = 0;
+    bool inWord = false;
+
+    for (char ch : str)
+    {
+        if (ch != ' ' && !inWord)
+        {
+            count++;
+            inWord = true;
+        }
+        else if (ch == ' ')
+        {
+            inWord = false;
+        }
+    }
+
+    return count;
+}
+
+int main()
+{
+    const int SIZE = 200;
+    char input[SIZE];
+
+    cout << "Enter a string: ";
+    cin.getline(input, SIZE);
+
+    cout << "Number of words: " << countWords(input) << endl;
+
+    return 0;
+}
